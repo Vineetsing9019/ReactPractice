@@ -1,10 +1,12 @@
 import { jwtDecode } from 'jwt-decode';
-import React, { useState } from 'react';
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
   const [email,setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState(null);
+  const navigate = useNavigate();
 
   function doLogin(){
     event.preventDefault();
@@ -23,7 +25,7 @@ export default function Login() {
       console.log("server data:",data); // if login is successful, jwtToken is received
       if(data.jwtToken){
         // login successful
-        alert("login successful");
+        // alert("login successful");
         localStorage.setItem("token", data.jwtToken);
         const decodedToken = jwtDecode(data.jwtToken);
         console.log(decodedToken);
@@ -31,18 +33,14 @@ export default function Login() {
         localStorage.setItem("userId", userId);
         localStorage.setItem("roles", decodedToken.roles);
         localStorage.setItem("username", decodedToken.username);
-        window.location.href = "/";
-      }
-      else {
-        // login failed
-        setLoginError("please provide valid email and password");
+        // navigate("/");
+        window.location.href="/";
       }
     })
     .catch(err => {
-      setLoginError("please provide valid email and password");
-
+      // login failed
+      setLoginError("Please provide valid email and password");      
     });
-
   }
 
   return (
