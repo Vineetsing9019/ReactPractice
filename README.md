@@ -75,3 +75,4 @@ Each folder is a full project: open it, run `npm install` then `npm run dev`.
 | 2026-11-25 | [Product.jsx](shopkart/src/Product.jsx) | Updated in shopkart |
 | 2026-11-26 | [AddProduct.jsx](shopkart/src/AddProduct.jsx) | Updated in shopkart |
 | 2026-12-01 | [Home.jsx](shopkart/src/Home.jsx) | Updated in shopkart |
+| 2026-12-01 | [Product.jsx](shopkart/src/Product.jsx) | Updated in shopkart |

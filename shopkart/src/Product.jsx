@@ -1,14 +1,30 @@
-﻿import React from 'react'
+import React from 'react'
 import './Product.css'
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 export default function Product(props) {
   console.log(props);
   const productObject = props.obj;
   // console.log(productObject);
   const roles = localStorage.getItem("roles");
+  const token = localStorage.getItem("token");
+  const navigate = useNavigate();
   
-  const name = props.name;
+  // const name = props.name;
+  function deleteProduct(productId, productTitle){
+    const c = window.confirm("Do you really want to delete '"+productTitle+"' ?");
+    if(c){
+      fetch(`${import.meta.env.VITE_API_URL}/products/${productId}`,{
+        headers:{ "Authorization":`Bearer ${token}`},
+        method:"DELETE"
+      })
+      .then(resp => {
+        alert("Product deleted successfully!!");
+        window.location.href="/";
+      })
+    }
+
+  }
   
   return (
     <div className="col-4 mt-2">
@@ -18,15 +34,18 @@ export default function Product(props) {
         <div className="card-body">
           <h5 className="card-title">{productObject.name}</h5>
           <h6>Category: {productObject.category}</h6>
-          <p className="card-text">{productObject.description?.slice(0,50)} <a href="">Read More</a> </p>
+          <p className="card-text">{productObject.description.slice(0,50)} <a href="">Read More</a> </p>
           <p>Price: <strong>Rs. {productObject.price}</strong></p>
           <NavLink to={`/details/${productObject.id}`} className="btn btn-primary">Details</NavLink>
          {
 
           roles?.includes("ADMIN") && 
          <>
-          <a href="#" className="btn btn-danger ms-2">Delete</a>
-          <a href="#" className="btn btn-warning ms-2">Update</a>
+          <button className="btn btn-danger ms-2" 
+          onClick={()=>deleteProduct(productObject.id, productObject.name)}>
+            Delete</button>
+          <NavLink to={'/update-product'} 
+          state={{object:productObject}} className="btn btn-warning ms-2">Update</NavLink>
         </>
          }
         </div>
