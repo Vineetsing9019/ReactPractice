@@ -12,6 +12,7 @@ import AboutUs from './AboutUs'
 import ContactUs from './ContactUs'
 import Details from './Details.jsx'
 import AddProduct from './AddProduct.jsx'
+import UpdateProduct from './UpdateProduct.jsx'
 
 const routerArray = createBrowserRouter([
   // route objects - array of routes
@@ -49,6 +50,10 @@ const routerArray = createBrowserRouter([
       {
         path: 'add-product',
         element : <AddProduct />
+      },
+      {
+        path:'update-product',
+        element: <UpdateProduct />
       }
     ]
   }  
@@ -58,5 +63,5 @@ const routerArray = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <RouterProvider router={routerArray}>
     <App />
-  </RouterProvider>
+  </RouterProvider>  
 )
