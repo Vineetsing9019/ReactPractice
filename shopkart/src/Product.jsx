@@ -3,7 +3,7 @@ import './Product.css'
 import { NavLink, useNavigate } from 'react-router-dom';
 
 export default function Product(props) {
-  console.log(props);
+  // console.log(props);
   const productObject = props.obj;
   // console.log(productObject);
   const roles = localStorage.getItem("roles");
