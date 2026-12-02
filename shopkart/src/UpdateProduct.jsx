@@ -24,12 +24,20 @@ export default function UpdateProduct() {
       body: JSON.stringify(formData)
     })
     .then(resp => {
-      console.log(resp);
+      // console.log(resp);
       if (resp.status === 200 ){
         alert("Product updated successfully!!")
         navigate("/")
       }
+      if(resp.status === 500){
+        alert("Your session is expired. Please Login again");
+        localStorage.clear();
+        navigate("/login");
+      }
     })
+    .catch(err => {
+      console.log(err);
+    });
   }
 
 
