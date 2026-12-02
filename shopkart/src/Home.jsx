@@ -4,6 +4,17 @@ import Product from './Product';
 export default function Home() {
 
     const [allProducts, setAllProducts] = useState([]);
+    const [allCategories, setAllCategories] = useState([]);
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [name, setName] = useState(null);
+    const [maxPrice, setMaxPrice] = useState(null);
+
+    function searchProducts(){
+        //console.log(selectedCategory, name, maxPrice);
+        //search request
+        
+    }
+
 
     // fetch('https://dummyjson.com/products')
     // .then(resp => resp.json())
@@ -33,6 +44,17 @@ export default function Home() {
         .catch(err => console.log(err));
     },[]);
 
+    useEffect(()=>{
+        fetch(`${import.meta.env.VITE_API_URL}/categories`)
+        .then(resp => resp.json())
+        .then(data => {
+            // console.log(data);
+            // console.log(data._embedded.products);
+            setAllCategories(data);
+        })
+        .catch(err => console.log(err));
+    },[])
+
     // DL - [] ==> useEffect is NOT dependent on any of the state/props
     // DL - [count] ==> if count state is updated, iseEffect will execute the function again
     // DL is not mentioned - by default all states and props are the DL , by default the DL is [allProducts, count]
@@ -45,7 +67,29 @@ export default function Home() {
         <button onClick={()=>setCount(count+1)}>
             Current count { count }
         </button> */}
-        <h2>Product List</h2>
+        <div className="row mt-2">
+            <div className='col-2'>
+                <select className="form-select" onChange={()=>setSelectedCategory(event.target.value)} >
+                <option value="">All</option>
+                {
+                    allCategories &&
+                    allCategories.map(category => 
+                        <option value={category} key={category}>{category}</option>
+                    )
+                }
+                </select>
+            </div> 
+            <div className="col-2">
+                <input className='form-control' type="text" placeholder="search by name" 
+                onChange={() => setName(event.target.value)}/>
+            </div> 
+            <div className="col-2">
+                <input className='form-control' type="text" placeholder="enter max price"
+                onChange={() => setMaxPrice(event.target.value)}/>
+            </div> 
+            <button className='col-1 btn btn-primary' onClick={searchProducts}>Search</button>         
+        </div>
+        <h4>Product List</h4>
         <div className="row">
         { allProducts && 
             allProducts.map(prodObj => <Product key={prodObj.id}  obj={prodObj} name={prodObj.title} />)
