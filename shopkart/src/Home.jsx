@@ -8,11 +8,30 @@ export default function Home() {
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [name, setName] = useState(null);
     const [maxPrice, setMaxPrice] = useState(null);
+    const [direction, setDirection] = useState('asc');
 
     function searchProducts(){
         //console.log(selectedCategory, name, maxPrice);
         //search request
+        let urlParams = new URLSearchParams();
+
+        if(selectedCategory!== null && selectedCategory !== ""){
+            urlParams.append("category", selectedCategory);
+        }
+        if(name!=null){
+            urlParams.append("name", name);
+        }
+        if(maxPrice!=null){
+            urlParams.append("maxPrice", maxPrice);
+        }
         
+        urlParams.append("sort",direction);
+        
+        fetch(`${import.meta.env.VITE_API_URL}/search-products?${urlParams.toString()}`)
+        .then(resp => resp.json())
+        .then(data => setAllProducts(data))
+        .catch(err => console.log(err));
+
     }
 
 
@@ -33,16 +52,8 @@ export default function Home() {
     const [count,setCount] = useState(0);
 
     useEffect(()=>{
-        console.log("calling fetch");        
-        fetch(`${import.meta.env.VITE_API_URL}/products`)
-        .then(resp => resp.json())
-        .then(data => {
-            // console.log(data);
-            // console.log(data._embedded.products);
-            setAllProducts(data._embedded.products);
-        })
-        .catch(err => console.log(err));
-    },[]);
+        searchProducts();
+    },[selectedCategory, name, maxPrice,direction]);
 
     useEffect(()=>{
         fetch(`${import.meta.env.VITE_API_URL}/categories`)
@@ -87,7 +98,9 @@ export default function Home() {
                 <input className='form-control' type="text" placeholder="enter max price"
                 onChange={() => setMaxPrice(event.target.value)}/>
             </div> 
-            <button className='col-1 btn btn-primary' onClick={searchProducts}>Search</button>         
+            <button className='col-2 btn btn-link '
+            onClick={() => setDirection(direction==='asc'?'desc':'asc')}>
+                {direction==='desc' ? 'Low-High' : 'High-Low'}</button>         
         </div>
         <h4>Product List</h4>
         <div className="row">
