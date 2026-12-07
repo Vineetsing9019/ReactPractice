@@ -51,7 +51,7 @@ function App() {
           roles?.includes("USER") && 
           <>
           <li className="nav-item">
-            <NavLink className="nav-link" >
+            <NavLink className="nav-link" to={"/my-cart"} >
             My Cart</NavLink>
           </li>
            <li className="nav-item">
