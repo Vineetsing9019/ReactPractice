@@ -13,7 +13,7 @@ export default function Details() {
         .then(resp => resp.json())
         .then(data => {
             console.log(data);            
-            setSelectedProdObj(data)
+            setSelectedProdObj(data);
             })
         .catch(err => console.error(err));
    },[]);   
