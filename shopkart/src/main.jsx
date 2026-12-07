@@ -13,6 +13,8 @@ import ContactUs from './ContactUs'
 import Details from './Details.jsx'
 import AddProduct from './AddProduct.jsx'
 import UpdateProduct from './UpdateProduct.jsx'
+import CartList from './CartList.jsx'
+
 
 const routerArray = createBrowserRouter([
   // route objects - array of routes
@@ -54,6 +56,10 @@ const routerArray = createBrowserRouter([
       {
         path:'update-product',
         element: <UpdateProduct />
+      },
+      {
+        path:'my-cart',
+        element: <CartList />
       }
     ]
   }  

@@ -87,3 +87,4 @@ Each folder is a full project: open it, run `npm install` then `npm run dev`.
 | 2026-12-07 | [CartList.jsx](shopkart/src/CartList.jsx) | Learning React in shopkart |
 | 2026-12-07 | [Details.jsx](shopkart/src/Details.jsx) | Updated in shopkart |
 | 2026-12-07 | [MyCart.jsx](shopkart/src/MyCart.jsx) | Learning React in shopkart |
+| 2026-12-07 | [main.jsx](shopkart/src/main.jsx) | Updated in shopkart |
