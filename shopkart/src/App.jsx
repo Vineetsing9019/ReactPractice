@@ -54,9 +54,9 @@ function App() {
             <NavLink className="nav-link" to={"/my-cart"} >
             My Cart</NavLink>
           </li>
-           <li className="nav-item">
-            <NavLink className="nav-link" >
-            My Orders</NavLink>
+          <li className="nav-item">
+            <NavLink className="nav-link " aria-current="page"
+              to={'/myorders'}>My Orders</NavLink>
           </li>
           </>
         }
