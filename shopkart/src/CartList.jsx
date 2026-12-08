@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo} from 'react'
+import { NavLink } from 'react-router-dom';
 
 export default function CartList() {
      // we need to send request to  http://localhost:8080/users/9/myCart
@@ -27,6 +28,33 @@ export default function CartList() {
         return [count, total];
     }, [cartList])
 
+    function updateQuantity(cartObj){
+        const newQuantity = event.target.value;
+        // console.log("new quantity "+event.target.value);
+        const updatedCartObj = {
+            id: cartObj.id,
+           user:`${import.meta.env.VITE_API_URL}/users/${userId}`,
+           product: `${import.meta.env.VITE_API_URL}/products/${cartObj.product.id}`,
+           quantity: newQuantity
+        }
+        fetch(`${import.meta.env.VITE_API_URL}/carts/${cartObj.id}`, {
+            method:"PUT",
+            headers : {
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body: JSON.stringify(updatedCartObj)
+        })
+        .then(resp => {
+            if (resp.ok){
+                const updatedCartList = cartList.map(
+                    cart => cart.id === cartObj.id ? {...cart, quantity:newQuantity} : cart
+                );
+                setCartList(updatedCartList);
+            }
+        })
+    }
+
     function deleteCart(cartId, productName){
         const c = window.confirm("Do you really wish to delete '"+productName+"'?")
         if(c){
@@ -46,40 +74,55 @@ export default function CartList() {
         }
     }
   return (
-    <div className='row mt-2'>
-        <div className='col-8'>
-            <h4 style={{background:"yellow", color:"purple"}}
-            className="mx-auto p-2">Cart Items</h4>
+    <>
+        <div className='row mt-2'>
             {
-                cartList &&
-                cartList.map(cartObj => 
-                    <div className="card  mt-2" key = {cartObj.id}>                
-                        <div className='row'>
-                            <div className='col-4'>
-                                <img src={cartObj.product.imagePath} height="160px" width="100%" />
-                            </div>
-                            <div className='col-8'>
-                                <div className="card-body">
-                                    <h5 className="card-title">{cartObj.product.name}</h5>
-                                    <p className="card-text">{cartObj.product.price}</p>
-                                        <input type="number"
-                                        value={cartObj.quantity}
-                                        min="1" 
-                                        style={{width:"30%"}}/>
-                                        <button className=' m-1 btn btn-danger'
-                                        onClick={()=>deleteCart(cartObj.id, cartObj.product.name)}>Delete</button>
-                                </div>                        
-                            </div>
-                        </div>
+                    cartList && cartList.length >0 &&
+                <>
+                <div className='col-8'>
+                    <h4 style={{background:"yellow", color:"purple"}}
+                    className="mx-auto p-2">Cart Items</h4>
+                    {
+                        cartList.map(cartObj => 
+                            <div className="card  mt-2" key = {cartObj.id}>                
+                                <div className='row'>
+                                    <div className='col-4'>
+                                        <img src={cartObj.product.imagePath} height="160px" width="100%" />
+                                    </div>
+                                    <div className='col-8'>
+                                        <div className="card-body">
+                                            <h5 className="card-title">{cartObj.product.name}</h5>
+                                            <p className="card-text">{cartObj.product.price}</p>
+                                                <input type="number"
+                                                value={cartObj.quantity}
+                                                min="1" 
+                                                style={{width:"30%"}}
+                                                onChange={() => updateQuantity(cartObj)}/>
+                                                <button className=' m-1 btn btn-danger'
+                                                onClick={()=>deleteCart(cartObj.id, cartObj.product.name)}>Delete</button>
+                                        </div>                        
+                                    </div>
+                                </div>
+                             </div>
+                            )
+                         }
                     </div>
-                )
+            <div className='col-4'>
+                <h4 className="mx-auto p-2" style={{background:"yellow", color:"purple"}}>Summary</h4>
+                <h6>Count : {count}</h6>
+                <h6>Bill Amount : {totalBill}</h6>
+                <NavLink className='btn btn-success' to={"/make-payment"}>Confirm Order</NavLink>
+            </div>
+            </>
+            
             }
+        {
+            (cartList === null || cartList.length===0) &&
+            <div>
+                <h4>Please click <NavLink className="btn btn-link" to={"/"}>here</NavLink> to shop !!</h4>
+            </div>
+        }
         </div>
-        <div className='col-4'>
-            <h4 className="mx-auto p-2" style={{background:"yellow", color:"purple"}}>Summary</h4>
-            <h6>Count : {count}</h6>
-            <h6>Bill Amount : {totalBill}</h6>
-        </div>
-    </div>
+    </>
   )
 }

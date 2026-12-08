@@ -90,3 +90,4 @@ Each folder is a full project: open it, run `npm install` then `npm run dev`.
 | 2026-12-07 | [main.jsx](shopkart/src/main.jsx) | Updated in shopkart |
 | 2026-12-08 | [shopkart](shopkart) | Updated the shopkart project set-up |
 | 2026-12-08 | [App.jsx](shopkart/src/App.jsx) | Updated in shopkart |
+| 2026-12-08 | [CartList.jsx](shopkart/src/CartList.jsx) | Updated in shopkart |
