@@ -14,6 +14,9 @@ import Details from './Details.jsx'
 import AddProduct from './AddProduct.jsx'
 import UpdateProduct from './UpdateProduct.jsx'
 import CartList from './CartList.jsx'
+import MakePayment from './MakePayment.jsx'
+import MyOrders from './MyOrders.jsx'
+import OrderDetails from './OrderDetails.jsx'
 
 
 const routerArray = createBrowserRouter([
@@ -60,6 +63,18 @@ const routerArray = createBrowserRouter([
       {
         path:'my-cart',
         element: <CartList />
+      },
+      {
+        path:'make-payment',
+        element: <MakePayment />
+      },
+      {
+        path:'myorders',
+        element: <MyOrders />
+      },
+      {
+        path:'order-details',
+        element: <OrderDetails />
       }
     ]
   }  
