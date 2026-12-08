@@ -95,3 +95,4 @@ Each folder is a full project: open it, run `npm install` then `npm run dev`.
 | 2026-12-08 | [main.jsx](shopkart/src/main.jsx) | Updated in shopkart |
 | 2026-12-08 | [MakePayment.jsx](shopkart/src/MakePayment.jsx) | Learning React in shopkart |
 | 2026-12-08 | [MyOrders.jsx](shopkart/src/MyOrders.jsx) | Learning React in shopkart |
+| 2026-12-08 | [OrderDetails.jsx](shopkart/src/OrderDetails.jsx) | Learning React in shopkart |
