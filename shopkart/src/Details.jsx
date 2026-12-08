@@ -22,25 +22,33 @@ export default function Details() {
     const userId = localStorage.getItem("userId");
     const token = localStorage.getItem("token");
 
-    const cartObj = {
-        user:`${import.meta.env.VITE_API_URL}/users/${userId}`,
-        product: `${import.meta.env.VITE_API_URL}/products/${productId}`
+    if (userId ==null || token == null){
+        alert("Your session expired!! Plz login again to enjoy shopping !!");
+        navigate("/login");
     }
 
-    fetch(`${import.meta.env.VITE_API_URL}/carts`,{
-        method:"POST",
-        headers:{
-            "Content-Type":"application/json",
-            "Authorization":`Bearer ${token}`
-        },
-        body: JSON.stringify(cartObj)
-    })
-    .then(resp=>{
-        if(resp.status===201){
-            alert("Product added to cart successfully!");
-            navigate("/");
+    else {
+        // add to cart code
+        const cartObj = {
+            user:`${import.meta.env.VITE_API_URL}/users/${userId}`,
+            product: `${import.meta.env.VITE_API_URL}/products/${productId}`
         }
-    })
+
+        fetch(`${import.meta.env.VITE_API_URL}/carts`,{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":`Bearer ${token}`
+            },
+            body: JSON.stringify(cartObj)
+        })
+        .then(resp=>{
+            if(resp.status===201){
+                alert("Product added to cart successfully!");
+                navigate("/");
+            }
+        })
+    }
    }
 
   return (
